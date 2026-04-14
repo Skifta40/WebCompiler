@@ -1,0 +1,10 @@
+﻿namespace Webcompiler.Models
+{
+    public class ContainerDataModel
+    {
+        public string ContainerID { get; set; }
+        public string ContainerName { get; set; }
+        public DateTime CreatedAt { get; set; }
+
+    }
+}

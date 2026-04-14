@@ -1,0 +1,12 @@
+﻿{
+    "ConnectionStrings": {
+        "DefaultConnection": "User Id=postgres.inkmncicbrmbaxdzdqza;Password=oV14q49gu2f6UpJf;Server=aws-0-eu-west-1.postgres.supabase.co;Port=5432;Database=postgres"
+    },
+    "Logging": {
+        "LogLevel": {
+            "Default": "Information",
+            "Microsoft.AspNetCore": "Warning"
+        }
+    },
+    "AllowedHosts": "*"
+}

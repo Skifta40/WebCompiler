@@ -1,0 +1,9 @@
+﻿namespace Webcompiler.Models
+{
+    public class StudentsModel
+    {
+        public int StudentID { get; set; }
+        public string Name { get; set; }
+        public string Password { get; set; }
+    }
+}
