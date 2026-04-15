@@ -15,7 +15,7 @@ namespace Webcompiler.Repositories
 
         public async Task<Students> AddStudentAsync(Students student)
         {
-            await _context.Students.AddAsync(student);
+            await _context.Students.AddAsync(student, CancellationToken.None);
             return student;
         }
 
@@ -31,12 +31,19 @@ namespace Webcompiler.Repositories
 
         public async Task<Students?> GetStudentByNameAsync(string name)
         {
+            try
+            {
+                string searchName = name?.Trim() ?? string.Empty;
 
-            string searchName = name?.Trim() ?? string.Empty;
+                Console.WriteLine($"Searching for student with name: [{searchName}]");
 
-            Console.WriteLine($"Searching for student with name: [{searchName}]");
-
-            return await _context.Students.FirstOrDefaultAsync(s => s.Name == searchName);
+                return await _context.Students.FirstOrDefaultAsync(s => s.Name == searchName);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error in GetStudentByNameAsync: {ex.Message}");
+                throw;
+            }
         }
 
         public async Task SaveChangesAsync()

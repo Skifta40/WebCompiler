@@ -1,6 +1,7 @@
-﻿namespace Webcompiler.Models
+﻿using System.Collections.Generic;
+
+namespace Webcompiler.Models
 {
-    using System.Collections.Generic;
 
     public class AdminModel
     {

@@ -1,7 +1,6 @@
 ﻿@using System.Linq
 @using System.Collections.Generic
 @using Webcompiler.Models
-@using Webcompiler.Models.YourApp.Models
 @model dynamic
 
 @{
@@ -13,6 +12,7 @@
 
 <div id="view-login" class="min-h-screen flex items-center justify-center bg-[#0f172a] p-4">
     <div class="max-w-md w-full">
+        <h1>@Model?.Name</h1>
         <div class="text-center mb-10">
             <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-500/10 text-indigo-400 rounded-2xl mb-6 border border-indigo-500/20">
                 <i data-lucide="terminal" class="w-8 h-8"></i>
@@ -25,7 +25,7 @@
                 <form asp-controller="Home" asp-action="Login" method="post">
                     <div>
                         <label class="block text-sm font-medium text-slate-300 mb-2">Email Address</label>
-                        <input name="Username" type="email" value="@(Model?.Username ?? string.Empty)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="name@university.edu" />
+                        <input name="Name" type="email" value="@(Model?.Name ?? string.Empty)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-all" placeholder="name@university.edu" />
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-300 mb-2">Password</label>

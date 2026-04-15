@@ -219,7 +219,6 @@ C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\ne
 C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\net10.0\staticwebassets.development.json
 C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\net10.0\swae.build.ex.cache
-C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\net10.0\Webcompi.B24F3650.Up2Date
 C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\net10.0\Webcompiler.dll
 C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\net10.0\refint\Webcompiler.dll
@@ -227,3 +226,5 @@ C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\ne
 C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\net10.0\Webcompiler.genruntimeconfig.cache
 C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\net10.0\ref\Webcompiler.dll
 C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\bin\Debug\net10.0\BCrypt.Net-Core.dll
+C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\net10.0\Webcompiler.sourcelink.json
+C:\Users\skift_gmpk8lz\source\repos\Detyra2\Webcompiler\Webcompiler\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Webcompiler")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+26a5f29c81bc5acf81b8b37f58275f5e0b4656c2")]
 [assembly: System.Reflection.AssemblyProductAttribute("Webcompiler")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Webcompiler")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
