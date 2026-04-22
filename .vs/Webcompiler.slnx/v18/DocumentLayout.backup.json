@@ -1,0 +1,85 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\skift_gmpk8lz\\source\\repos\\Detyra2\\Webcompiler\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5C0BBDF9-C86F-F894-9558-A992402FF946}|Webcompiler\\Webcompiler.csproj|c:\\users\\skift_gmpk8lz\\source\\repos\\detyra2\\webcompiler\\webcompiler\\controllers\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5C0BBDF9-C86F-F894-9558-A992402FF946}|Webcompiler\\Webcompiler.csproj|solutionrelative:webcompiler\\controllers\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5C0BBDF9-C86F-F894-9558-A992402FF946}|Webcompiler\\Webcompiler.csproj|c:\\users\\skift_gmpk8lz\\source\\repos\\detyra2\\webcompiler\\webcompiler\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5C0BBDF9-C86F-F894-9558-A992402FF946}|Webcompiler\\Webcompiler.csproj|solutionrelative:webcompiler\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5C0BBDF9-C86F-F894-9558-A992402FF946}|Webcompiler\\Webcompiler.csproj|c:\\users\\skift_gmpk8lz\\source\\repos\\detyra2\\webcompiler\\webcompiler\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5C0BBDF9-C86F-F894-9558-A992402FF946}|Webcompiler\\Webcompiler.csproj|solutionrelative:webcompiler\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5C0BBDF9-C86F-F894-9558-A992402FF946}|Webcompiler\\Webcompiler.csproj|c:\\users\\skift_gmpk8lz\\source\\repos\\detyra2\\webcompiler\\webcompiler\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{5C0BBDF9-C86F-F894-9558-A992402FF946}|Webcompiler\\Webcompiler.csproj|solutionrelative:webcompiler\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\skift_gmpk8lz\\source\\repos\\Detyra2\\Webcompiler\\Webcompiler\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Webcompiler\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\skift_gmpk8lz\\source\\repos\\Detyra2\\Webcompiler\\Webcompiler\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Webcompiler\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAQwF4AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T18:11:33.458Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\skift_gmpk8lz\\source\\repos\\Detyra2\\Webcompiler\\Webcompiler\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Webcompiler\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\skift_gmpk8lz\\source\\repos\\Detyra2\\Webcompiler\\Webcompiler\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Webcompiler\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAADcAAAAAAAAAAAAkwHEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-15T17:58:24.234Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\skift_gmpk8lz\\source\\repos\\Detyra2\\Webcompiler\\Webcompiler\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Webcompiler\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\skift_gmpk8lz\\source\\repos\\Detyra2\\Webcompiler\\Webcompiler\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Webcompiler\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAFAAAAAAAAAAAAAuwDwAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-15T00:06:25.437Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "StudentController.cs",
+              "DocumentMoniker": "C:\\Users\\skift_gmpk8lz\\source\\repos\\Detyra2\\Webcompiler\\Webcompiler\\Controllers\\StudentController.cs",
+              "RelativeDocumentMoniker": "Webcompiler\\Controllers\\StudentController.cs",
+              "ToolTip": "C:\\Users\\skift_gmpk8lz\\source\\repos\\Detyra2\\Webcompiler\\Webcompiler\\Controllers\\StudentController.cs",
+              "RelativeToolTip": "Webcompiler\\Controllers\\StudentController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAwwBMAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-15T18:47:45.601Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

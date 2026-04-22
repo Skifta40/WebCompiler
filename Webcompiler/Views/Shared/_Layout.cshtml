@@ -22,57 +22,88 @@
 
 @RenderBody()
     <script>
-        // Initialize Lucide icons
-        lucide.createIcons();
+        document.addEventListener("DOMContentLoaded", function() {
+            lucide.createIcons();
+
+            @if (Model?.login == null || string.IsNullOrEmpty(Model?.login?.Name))
+            {
+                <text>showView('login');</text>
+            }
+            else
+            {
+                <text>showView('editor');</text>
+            }
+        });
 
         function showView(viewName) {
-            // Hide all top-level views
-            document.getElementById('view-login').classList.add('hidden');
-            document.getElementById('view-signup').classList.add('hidden');
-            document.getElementById('app-layout').classList.add('hidden');
+            const topLevelViews = ['view-login', 'view-signup', 'app-layout'];
+            const contentViews = ['content-editor']; 
+            const navSections = ['nav-student'];
 
-            // Reset sub-views
-            document.getElementById('content-editor').classList.add('hidden');
-            document.getElementById('content-dashboard').classList.add('hidden');
-            document.getElementById('content-admin').classList.add('hidden');
-            document.getElementById('nav-student').classList.add('hidden');
-            document.getElementById('nav-admin').classList.add('hidden');
+            [...topLevelViews, ...contentViews, ...navSections].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
 
-            // Reset nav buttons
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('bg-indigo-600', 'text-white');
                 btn.classList.add('text-slate-400');
             });
 
             if (viewName === 'login') {
-                document.getElementById('view-login').classList.remove('hidden');
-            } else if (viewName === 'signup') {
-                document.getElementById('view-signup').classList.remove('hidden');
-            } else {
-                document.getElementById('app-layout').classList.remove('hidden');
-                
-                if (viewName === 'admin') {
-                    document.getElementById('nav-admin').classList.remove('hidden');
-                    document.getElementById('content-admin').classList.remove('hidden');
-                    document.getElementById('header-title').innerText = 'Student Management';
-                    setActiveNav('admin');
-                } else {
-                    document.getElementById('nav-student').classList.remove('hidden');
-                    if (viewName === 'editor') {
-                        document.getElementById('content-editor').classList.remove('hidden');
-                        document.getElementById('header-title').innerText = 'Code Editor';
-                        setActiveNav('editor');
-                    } else if (viewName === 'dashboard') {
-                        document.getElementById('content-dashboard').classList.remove('hidden');
-                        document.getElementById('header-title').innerText = 'My Progress';
-                        setActiveNav('dashboard');
-                    }
+                document.getElementById('view-login')?.classList.remove('hidden');
+            }
+            else if (viewName === 'signup') {
+                document.getElementById('view-signup')?.classList.remove('hidden');
+            }
+            else {
+                const appLayout = document.getElementById('app-layout');
+                if (appLayout) {
+                    appLayout.classList.remove('hidden');
+                    document.getElementById('nav-student')?.classList.remove('hidden');
+
+                    document.getElementById('content-editor')?.classList.remove('hidden');
+
+                    const title = document.getElementById('header-title');
+                    if (title) title.innerText = 'Code Editor';
+
+                    setActiveNav('editor');
                 }
             }
-            
-            // Re-initialize icons for dynamic content if needed
             lucide.createIcons();
         }
+
+        async function runStudentCode() {
+            const codeArea = document.querySelector('textarea');
+            const langSelect = document.getElementById('lang-selector');
+            const outputDiv = document.getElementById('consoleOutput');
+            const runBtn = document.getElementById('runBtn');
+
+            if (!codeArea || !runBtn) return;
+
+            outputDiv.innerText = "Compiling and running in Docker...";
+            runBtn.disabled = true;
+
+            try {
+                const response = await fetch('/Home/RunCode', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        'code': codeArea.value,
+                        'language': langSelect?.value || 'python'
+                    })
+                });
+
+            const data = await response.json();
+                outputDiv.innerText = data.output;
+            } catch (error) {
+                outputDiv.innerText = "Failed to reach server.";
+            } finally {
+                runBtn.disabled = false;
+            }
+        }
+
+        document.getElementById('runBtn')?.addEventListener('click', runStudentCode);
 
         function setActiveNav(viewName) {
             const btn = document.querySelector(`.nav-btn[data-view="${viewName}"]`);
@@ -81,9 +112,9 @@
                 btn.classList.remove('text-slate-400');
             }
         }
-
-        // Default view
-        showView('login');
+        window.addEventListener('unload', function () {
+            navigator.sendBeacon('/Home/CleanupContainers');
+        });
     </script>
 
 </body>

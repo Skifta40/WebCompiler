@@ -1,0 +1,13 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Webcompiler.Models
+{
+    public class ContainerDataModel
+    {
+        [Key]
+        public string ContainerID { get; set; }
+        public string ContainerName { get; set; }
+        public DateTime CreatedAt { get; set; }
+
+    }
+}
