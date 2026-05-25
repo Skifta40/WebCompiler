@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "hFXsYWOb/VM=",
+  "dgSpecHash": "JDNynY09nEI=",
   "success": true,
-  "projectFilePath": "C:\\Users\\skift_gmpk8lz\\source\\repos\\Detyra2\\Webcompiler\\Webcompiler\\Webcompiler.csproj",
+  "projectFilePath": "C:\\Users\\skift_gmpk8lz\\source\\repos\\CI-CD-pipeline-Skifter-Bytyqi-2026\\Webcompiler\\Webcompiler.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\skift_gmpk8lz\\.nuget\\packages\\azure.core\\1.47.1\\azure.core.1.47.1.nupkg.sha512",
     "C:\\Users\\skift_gmpk8lz\\.nuget\\packages\\azure.identity\\1.14.2\\azure.identity.1.14.2.nupkg.sha512",
@@ -62,9 +62,9 @@
       "code": "NU1510",
       "level": "Warning",
       "message": "PackageReference Microsoft.Extensions.Configuration.Json will not be pruned. Consider removing this package from your dependencies, as it is likely unnecessary.",
-      "projectPath": "C:\\Users\\skift_gmpk8lz\\source\\repos\\Detyra2\\Webcompiler\\Webcompiler\\Webcompiler.csproj",
+      "projectPath": "C:\\Users\\skift_gmpk8lz\\source\\repos\\CI-CD-pipeline-Skifter-Bytyqi-2026\\Webcompiler\\Webcompiler.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\skift_gmpk8lz\\source\\repos\\Detyra2\\Webcompiler\\Webcompiler\\Webcompiler.csproj",
+      "filePath": "C:\\Users\\skift_gmpk8lz\\source\\repos\\CI-CD-pipeline-Skifter-Bytyqi-2026\\Webcompiler\\Webcompiler.csproj",
       "libraryId": "Microsoft.Extensions.Configuration.Json",
       "targetGraphs": [
         "net10.0"
