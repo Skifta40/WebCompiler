@@ -8,17 +8,18 @@
     var currentUrl = Context.Request.GetEncodedPathAndQuery();
 
     var items = isProfessor
-        ? new[]
-        {
-            (Label: "Code Editor", Icon: "code-2",         Url: Url.Action("Editor", "Home")!),
-            (Label: "Assignments", Icon: "clipboard-list", Url: Url.Action("Index", "StudentAssessments", new { type = AssessmentType.Assignment })!),
-            (Label: "Tests",       Icon: "file-check",     Url: Url.Action("Index", "StudentAssessments", new { type = AssessmentType.Test })!)
-        }
-        : new[]
-        {
-            (Label: "Code Editor",        Icon: "code-2",         Url: Url.Action("Index", "Home")!)
-            // student assignment/test pages get added here later
-        };
+         ? new[]
+         {
+            (Label: "Student Management", Icon: "users",          Url: Url.Action("Dashboard", "Professor")!),
+            (Label: "Assignments",        Icon: "clipboard-list", Url: Url.Action("Index", "Assessments", new { type = AssessmentType.Assignment })!),
+            (Label: "Tests",              Icon: "file-check",     Url: Url.Action("Index", "Assessments", new { type = AssessmentType.Test })!)
+         }
+         : new[]
+         {
+            (Label: "Code Editor",        Icon: "code-2",         Url: Url.Action("Editor", "Home")!),
+            (Label: "Assignments",        Icon: "clipboard-list", Url: Url.Action("Index", "StudentAssessments", new { type = AssessmentType.Assignment })!),
+            (Label: "Tests",              Icon: "file-check",     Url: Url.Action("Index", "StudentAssessments", new { type = AssessmentType.Test })!)
+         };
 }
 
 <aside class="w-64 bg-slate-950 border-r border-slate-800 flex flex-col h-screen fixed left-0 top-0">
