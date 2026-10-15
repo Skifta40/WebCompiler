@@ -1,0 +1,72 @@
+﻿@model AssessmentFormViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using Webcompiler.Models
+@{
+    var isEdit = Model.AssessmentID.HasValue;
+    var single = Model.Type == AssessmentType.Test ? "Test" : "Assignment";
+    var label = Model.Type == AssessmentType.Test ? "Tests" : "Assignments";
+    ViewData["Title"] = (isEdit ? "Edit " : "New ") + single;
+    ViewData["ActiveNav"] = label;
+    var inputClass = "w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-white outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-50";
+}
+
+<header class="sticky top-0 z-10 flex items-center gap-4 px-8 py-4 border-b border-slate-800 bg-slate-950/70 backdrop-blur-md">
+    <a asp-action="Index" asp-route-type="@Model.Type" class="text-slate-400 hover:text-white"><i data-lucide="arrow-left" class="w-5 h-5"></i></a>
+    <h2 class="text-xl font-bold text-white">@(isEdit ? "Edit" : "New") @single</h2>
+</header>
+
+<main class="p-8">
+    <div class="max-w-2xl rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
+        <form asp-action="@(isEdit ? "Edit" : "Create")" method="post" class="space-y-5">
+            <input type="hidden" name="AssessmentID" value="@Model.AssessmentID" />
+            <input type="hidden" name="Type" value="@Model.Type" />
+            <div asp-validation-summary="All" class="text-red-400 text-sm"></div>
+
+            <div>
+                <label class="block text-sm text-slate-300 mb-1.5">Title</label>
+                <input asp-for="Title" maxlength="150" class="@inputClass" />
+            </div>
+
+            <div>
+                <label class="block text-sm text-slate-300 mb-1.5">Description / instructions</label>
+                <textarea asp-for="Description" rows="6" maxlength="4000" class="@inputClass"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1.5">Course</label>
+                    <select asp-for="Course" asp-items="@(new SelectList(Model.AvailableCourses))" disabled="@Model.Locked" class="@inputClass">
+                        <option value="">Select a course...</option>
+                    </select>
+                    @if (!Model.AvailableCourses.Any())
+                    {
+                        <p class="text-xs text-amber-400 mt-1">You have no courses yet. Enroll students first.</p>
+                    }
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-300 mb-1.5">Max score</label>
+                    <input asp-for="MaxScore" type="number" min="1" max="1000" disabled="@Model.Locked" class="@inputClass" />
+                </div>
+            </div>
+
+            @if (Model.Locked)
+            {
+                <input type="hidden" name="Course" value="@Model.Course" />
+                <input type="hidden" name="MaxScore" value="@Model.MaxScore" />
+                <p class="text-xs text-slate-500">Course and max score are locked because students have already submitted.</p>
+            }
+
+            <div>
+                <label class="block text-sm text-slate-300 mb-1.5">Due date (optional)</label>
+                <input name="DueAt" type="datetime-local" value="@Model.DueAt?.ToString("yyyy-MM-ddTHH:mm")" class="@inputClass" />
+            </div>
+
+            <div class="flex justify-end gap-3 pt-2">
+                <a asp-action="Index" asp-route-type="@Model.Type" class="px-4 py-2 text-sm text-slate-300 hover:text-white">Cancel</a>
+                <button type="submit" class="px-5 py-2 text-sm font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">
+                    @(isEdit ? "Save changes" : "Create " + single.ToLower())
+                </button>
+            </div>
+        </form>
+    </div>
+</main>

@@ -1,0 +1,62 @@
+﻿@model StudentAssessmentListViewModel
+@using Webcompiler.Models
+@{
+    var label = Model.Type == AssessmentType.Test ? "Tests" : "Assignments";
+    ViewData["Title"] = label;
+    ViewData["ActiveNav"] = label;
+}
+
+<header class="sticky top-0 z-10 px-8 py-4 border-b border-slate-800 bg-slate-950/70 backdrop-blur-md">
+    <h2 class="text-xl font-bold text-white">@label</h2>
+    <p class="text-xs text-slate-400">Work assigned by your professor</p>
+</header>
+
+<main class="p-8 space-y-4">
+    @if (TempData["Error"] is string err)
+    {
+        <div class="rounded-xl border border-red-500/30 bg-red-500/10 text-red-300 px-4 py-3 text-sm">@err</div>
+    }
+
+    @if (!Model.Items.Any())
+    {
+        <div class="rounded-2xl border border-dashed border-slate-800 p-12 text-center text-slate-500 text-sm">
+            Nothing here yet. Your professor hasn't assigned any @label.ToLower() to your course.
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model.Items)
+        {
+            var a = item.Assessment;
+            var sub = item.Submission;
+            var overdue = sub == null && a.DueAt.HasValue && a.DueAt.Value < DateTime.UtcNow;
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="min-w-0">
+                    <div class="font-semibold text-white">@a.Title</div>
+                    <div class="text-xs text-slate-500 mt-1">
+                        Max score @a.MaxScore &middot;
+                        <span class="@(overdue ? "text-red-400" : "")">@(a.DueAt?.ToLocalTime().ToString("'Due' MMM d, HH:mm") ?? "No due date")</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    @if (sub == null)
+                    {
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full @(overdue ? "text-red-400 bg-red-500/10" : "text-slate-400 bg-slate-800")">@(overdue ? "OVERDUE" : "TO DO")</span>
+                    }
+                    else if (sub.Score == null)
+                    {
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full text-amber-400 bg-amber-500/10">SUBMITTED</span>
+                    }
+                    else
+                    {
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full text-emerald-400 bg-emerald-500/10">GRADED &middot; @sub.Score / @a.MaxScore</span>
+                    }
+                    <a asp-action="Work" asp-route-id="@a.AssessmentID"
+                           class="px-4 py-2 text-sm font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">
+                        @(sub == null ? "Start" : sub.Score == null ? "Open" : "View")
+                    </a>
+                </div>
+            </div>
+        }
+    }
+</main>

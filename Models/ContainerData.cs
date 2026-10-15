@@ -16,5 +16,8 @@ namespace Webcompiler.Models
         [Column("CreatedAt")]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+        [Column("StudentID")]
+        public int? StudentID { get; set; }
+
     }
 }

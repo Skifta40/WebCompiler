@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Code Editor";
+    ViewData["ActiveNav"] = "Code Editor";
+}
+@Html.AntiForgeryToken()
+
+<header class="sticky top-0 z-10 flex items-center justify-between px-8 py-4 border-b border-slate-800 bg-slate-950/70 backdrop-blur-md">
+    <h2 class="text-xl font-bold text-white">Code Editor</h2>
+    <div class="flex items-center gap-3">
+        <select id="lang-selector" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-300 outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer">
+            <option value="python">Python</option>
+            <option value="csharp">C#</option>
+        </select>
+        <button id="runBtn" type="button" class="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white px-6 py-2 rounded-lg font-bold flex items-center gap-2 transition-all shadow-lg shadow-indigo-500/20">
+            <i data-lucide="play" class="w-4 h-4 fill-current"></i> Run Code
+        </button>
+    </div>
+</header>
+
+<main class="flex-1 p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden flex flex-col shadow-2xl">
+        <div class="bg-slate-900/50 px-4 py-2 border-b border-slate-800 flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+        </div>
+        <textarea id="codeEditor" spellcheck="false"
+                  class="flex-1 min-h-[28rem] bg-transparent p-6 font-mono text-sm text-slate-300 outline-none resize-none leading-relaxed"></textarea>
+    </div>
+    <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden flex flex-col shadow-2xl">
+        <div class="bg-slate-900/50 px-4 py-2 border-b border-slate-800 text-xs font-bold text-slate-500 uppercase tracking-widest">Console Output</div>
+        <div id="consoleOutput" class="flex-1 min-h-[28rem] p-6 font-mono text-sm text-indigo-400 whitespace-pre-wrap overflow-auto"></div>
+    </div>
+</main>
+
+@section Scripts {
+    <script src="~/js/runner.js"></script>
+    <script>
+        setupRunner({ code: 'codeEditor', lang: 'lang-selector', output: 'consoleOutput', run: 'runBtn' });
+    </script>
+}

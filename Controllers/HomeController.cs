@@ -1,151 +1,99 @@
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Webcompiler.Models;
 using Webcompiler.Repositories;
-using BCrypt.Net;
+using Webcompiler.Services;
 
 namespace Webcompiler.Controllers
 {
     public class HomeController : Controller
     {
         private readonly IStudentsRepository _studentsRepository;
+        private readonly ICodeExecutionService _executor;
 
-        public string section;
-
-
-        public HomeController(IStudentsRepository studentsRepository)
+        public HomeController(IStudentsRepository studentsRepository, ICodeExecutionService executor)
         {
             _studentsRepository = studentsRepository;
+            _executor = executor;
         }
-
-
-        IndexViewModel CreateEmptyIndexModel(LoginViewModel loginData) => new IndexViewModel
-        {
-            login = loginData,
-            student = new Students(),
-            section = "Login"
-        };
-
 
         public IActionResult Index()
         {
-            var model = new IndexViewModel
-            {
-                student = new Students(), 
-                login = new LoginViewModel(),
-                section = "Login"
-            };
-
-            return View(model);
+            if (User.IsInRole("Student")) return RedirectToAction(nameof(Editor));
+            if (User.IsInRole("Professor")) return RedirectToAction("Dashboard", "Professor");
+            return View(new LoginViewModel());
         }
 
-        [HttpPost]
+        [Authorize(Roles = "Student")]
+        public IActionResult Editor() => View();
+
+        [HttpPost, Authorize(Roles = "Student"), ValidateAntiForgeryToken]
         public async Task<IActionResult> RunCode([FromForm] string code, [FromForm] string language)
         {
-            var executor = new StudentController();
-            try
+            var studentId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            var student = await _studentsRepository.GetStudentByIDAsync(studentId);
+            if (student == null || student.Status != StudentStatus.Active)
             {
-                string result = await executor.ExecuteCode(code, language);
-                return Json(new { output = result });
+                await HttpContext.SignOutAsync();
+                return Json(new { output = "Your account is not active. Please contact your professor." });
             }
-            catch (Exception ex)
-            {
-                return Json(new { output = "System Error: " + ex.Message });
-            }
+
+            var result = await _executor.RunAsync(studentId, code, language);
+            return Json(new { output = result.Output });
         }
 
-        [HttpPost]
-        public async Task<IActionResult> CleanupContainers()
-        {
-            var executor = new StudentController();
-            await executor.CleanupAllContainers();
-
-            return Ok();
-        }
-
-        [HttpPost]
+        [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
-            var executor = new StudentController();
-            await executor.CleanupAllContainers(); 
-            return RedirectToAction("Index");
+            await HttpContext.SignOutAsync();
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpGet]
-        public IActionResult Login()
-        {
-            return View();
-        }
+        public IActionResult Login() => RedirectToAction(nameof(Index));
 
-        [HttpPost]
+        [HttpPost, ValidateAntiForgeryToken, EnableRateLimiting("auth")]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
-            if (!ModelState.IsValid) return View("Index", CreateEmptyIndexModel(model));
+            // never send the password back to the browser
+            IActionResult Retry() => View("Index", new LoginViewModel { Name = model.Name });
 
-            var existingStudent = await _studentsRepository.GetStudentByNameAsync(model.Name);
+            if (!ModelState.IsValid) return Retry();
 
-            if (existingStudent == null)
+            // the "Name" field holds the student's email address
+            var student = await _studentsRepository.GetStudentByEmailAsync(model.Name);
+
+            if (student == null || !BCrypt.Net.BCrypt.Verify(model.Password, student.Password))
             {
-                ModelState.AddModelError("", "User not found.");
-                return View("Index", CreateEmptyIndexModel(model));
+                ModelState.AddModelError("", "Invalid email or password.");
+                return Retry();
             }
 
-            if (!BCrypt.Net.BCrypt.Verify(model.Password, existingStudent.Password))
+            if (student.Status != StudentStatus.Active)
             {
-                ModelState.AddModelError("", "Invalid password.");
-                return View("Index", CreateEmptyIndexModel(model));
+                ModelState.AddModelError("", "Your account is suspended. Please contact your professor.");
+                return Retry();
             }
 
-            section = "Editor";
-
-            var SuccessModel = new IndexViewModel
+            var claims = new List<Claim>
             {
-                student = existingStudent,
-                section = section,
-                containerData = null,
-                execData = null,
-                login = model,
-                admin = null
+                new(ClaimTypes.NameIdentifier, student.StudentID.ToString()),
+                new(ClaimTypes.Name, student.Name),
+                new(ClaimTypes.Role, "Student")
             };
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
 
-            return View("Index", SuccessModel);
+            return RedirectToAction(nameof(Editor));
         }
 
-        [HttpPost]
-        public async Task<IActionResult> SignUp(string name, string password, LoginViewModel model)
-        {
-            if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(password))
-            {
-                ModelState.AddModelError("", "Name and password are required.");
-                return View("Index",CreateEmptyIndexModel(model));
-            }
-
-            var existingStudent = await _studentsRepository.GetStudentByNameAsync(name);
-
-            if (existingStudent != null)
-            {
-                ModelState.AddModelError("", "A student with that name already exists.");
-                return View("Index", CreateEmptyIndexModel(model));
-            }
-
-            var student = new Students 
-            {
-                Name = name,
-                Password = BCrypt.Net.BCrypt.HashPassword(password),
-                CreatedAt = DateTime.UtcNow
-            };
-
-            await _studentsRepository.AddStudentAsync(student);
-            await _studentsRepository.SaveChangesAsync();
-
-            return RedirectToAction("Index");
-        }
-
-        public IActionResult Privacy()
-        {
-            return View();
-        }
+        public IActionResult Privacy() => View();
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

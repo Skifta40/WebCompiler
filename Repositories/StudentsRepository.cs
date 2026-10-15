@@ -24,6 +24,12 @@ namespace Webcompiler.Repositories
             return await _context.Students.ToListAsync();
         }
 
+        public async Task<Students?> GetStudentByEmailAsync(string email)
+        {
+            var normalized = email.Trim().ToLowerInvariant();
+            return await _context.Students.FirstOrDefaultAsync(s => s.Email == normalized);
+        }
+
         public async Task<Students?> GetStudentByIDAsync(int studentID)
         {
             return await _context.Students.FindAsync(studentID);
@@ -46,6 +52,38 @@ namespace Webcompiler.Repositories
             }
         }
 
+        public async Task<List<Students>> GetStudentsByProfessorAsync(int professorId, string? search = null, StudentStatus? status = null)
+        {
+            var query = _context.Students.AsNoTracking().Where(s => s.ProfessorID == professorId);
+
+            if (status.HasValue)
+                query = query.Where(s => s.Status == status.Value);
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                var pattern = $"%{search.Trim()}%";
+                query = query.Where(s => EF.Functions.ILike(s.Name, pattern) || EF.Functions.ILike(s.Email, pattern));
+            }
+
+            return await query.OrderBy(s => s.Name).ToListAsync();
+        }
+
+        public async Task<Students?> GetStudentForProfessorAsync(int studentId, int professorId)
+        {
+            return await _context.Students
+                .FirstOrDefaultAsync(s => s.StudentID == studentId && s.ProfessorID == professorId);
+        }
+
+        public async Task<List<string>> GetCoursesByProfessorAsync(int professorId)
+        {
+            return await _context.Students.AsNoTracking()
+                .Where(s => s.ProfessorID == professorId && s.Course != "")
+                .Select(s => s.Course)
+                .Distinct()
+                .OrderBy(c => c)
+                .ToListAsync();
+        }
+
         public async Task SaveChangesAsync()
         {
             try
@@ -54,8 +92,8 @@ namespace Webcompiler.Repositories
             }
             catch (DbUpdateException ex)
             {
-                var realError = ex.InnerException?.Message ?? ex.Message;
-                Console.WriteLine(realError);
+                Console.WriteLine(ex.InnerException?.Message ?? ex.Message);
+                throw;
             }
 
         }

@@ -1,0 +1,95 @@
+﻿@model SubmissionsViewModel
+@using Webcompiler.Models
+@{
+    var a = Model.Assessment;
+    ViewData["Title"] = a.Title;
+    ViewData["ActiveNav"] = a.Type == AssessmentType.Test ? "Tests" : "Assignments";
+}
+
+<header class="sticky top-0 z-10 flex items-center gap-4 px-8 py-4 border-b border-slate-800 bg-slate-950/70 backdrop-blur-md">
+    <a asp-action="Index" asp-route-type="@a.Type" class="text-slate-400 hover:text-white"><i data-lucide="arrow-left" class="w-5 h-5"></i></a>
+    <div>
+        <h2 class="text-xl font-bold text-white">@a.Title</h2>
+        <p class="text-xs text-slate-400">
+            @a.Course &middot; Max score @a.MaxScore &middot;
+            @(a.DueAt?.ToLocalTime().ToString("'Due' MMM d, HH:mm") ?? "No due date")
+        </p>
+    </div>
+</header>
+
+<main class="p-8 space-y-6">
+    @if (TempData["Success"] is string ok)
+    {
+        <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 px-4 py-3 text-sm">@ok</div>
+    }
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
+        <div class="text-[11px] tracking-wider text-slate-500 mb-2">INSTRUCTIONS</div>
+        <p class="text-sm text-slate-300 whitespace-pre-line">@a.Description</p>
+    </div>
+
+    @if (!Model.Rows.Any())
+    {
+        <div class="rounded-2xl border border-dashed border-slate-800 p-12 text-center text-slate-500 text-sm">
+            No students are enrolled in "@a.Course".
+        </div>
+    }
+    else
+    {
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/40 overflow-hidden">
+            <table class="w-full text-sm">
+                <thead class="text-left text-[11px] tracking-wider text-slate-500 border-b border-slate-800">
+                    <tr>
+                        <th class="px-5 py-3">STUDENT</th>
+                        <th class="px-5 py-3">STATUS</th>
+                        <th class="px-5 py-3">SUBMITTED</th>
+                        <th class="px-5 py-3">SCORE</th>
+                        <th class="px-5 py-3"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Rows)
+                    {
+                        var sub = row.Submission;
+                        var late = sub != null && a.DueAt.HasValue && sub.SubmittedAt > a.DueAt.Value;
+                        <tr class="border-b border-slate-800/60 last:border-0">
+                            <td class="px-5 py-4">
+                                <div class="font-semibold text-white">@row.Student.Name</div>
+                                <div class="text-xs text-slate-500">@row.Student.Email</div>
+                            </td>
+                            <td class="px-5 py-4">
+                                @if (sub == null)
+                                {
+                                    <span class="text-xs font-bold px-2 py-0.5 rounded-full text-slate-400 bg-slate-800">NOT SUBMITTED</span>
+                                }
+                                else if (sub.Score == null)
+                                {
+                                    <span class="text-xs font-bold px-2 py-0.5 rounded-full text-amber-400 bg-amber-500/10">NEEDS GRADING</span>
+                                }
+                                else
+                                {
+                                    <span class="text-xs font-bold px-2 py-0.5 rounded-full text-emerald-400 bg-emerald-500/10">GRADED</span>
+                                }
+                                @if (late)
+                                {
+                                    <span class="ml-1 text-xs font-bold px-2 py-0.5 rounded-full text-red-400 bg-red-500/10">LATE</span>
+                                }
+                            </td>
+                            <td class="px-5 py-4 text-slate-300">@(sub?.SubmittedAt.ToLocalTime().ToString("MMM d, HH:mm") ?? "-")</td>
+                            <td class="px-5 py-4 text-slate-300">@(sub?.Score != null ? $"{sub.Score} / {a.MaxScore}" : "-")</td>
+                            <td class="px-5 py-4 text-right">
+                                @if (sub != null)
+                                {
+                                    <a asp-action="Grade" asp-route-id="@sub.SubmissionID"
+                                           class="px-3 py-1.5 text-xs font-semibold rounded-lg @(sub.Score == null ? "bg-indigo-600 hover:bg-indigo-500 text-white" : "bg-slate-800 hover:bg-slate-700 text-white")">
+                                        @(sub.Score == null ? "Grade" : "Review")
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</main>

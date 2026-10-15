@@ -20,8 +20,17 @@ namespace Webcompiler.Models
         [Column("StudentID")]
         public int StudentID { get; set; }
 
-        [Column("Path")]
-        public string Path { get; set; }
+        [Column("Language")] 
+        public string Language { get; set; } = string.Empty;
+
+        [Column("Code")] 
+        public string Code { get; set; } = string.Empty;
+
+        [Column("Output")] 
+        public string Output { get; set; } = string.Empty;
+
+        [Column("Success")] 
+        public bool Success { get; set; }
 
         [Column("CreatedAt")]
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
